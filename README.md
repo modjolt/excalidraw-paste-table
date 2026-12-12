@@ -18,7 +18,7 @@ This link is pinned to one exact version (commit `abc77b35762e1803ba5049c1e8cb3d
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, Google Chrome and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), Google Chrome and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** Tab-separated data with at least 2 rows and 2 columns (what spreadsheets copy) becomes a grouped grid of rectangles with each cell's text inside. Data that opens Excalidraw's chart dialog today still does; plain text and copied elements paste as before. No CSV or Markdown tables, and it's a group of shapes, not a table object. Verified on v0.18.1 only. It answers [excalidraw#3762](https://github.com/excalidraw/excalidraw/issues/3762) (see also [#4847](https://github.com/excalidraw/excalidraw/issues/4847)); if Excalidraw ships tables, use the built-in feature. It changes your own local copy of Excalidraw, not excalidraw.com.
