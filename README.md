@@ -1,0 +1,28 @@
+# Excalidraw: paste spreadsheet data as a table
+
+> **Official ModJolt catalog mod.**
+
+Copy cells from Google Sheets or Excel and paste them into [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1** as a hand-drawn table.
+
+![Two tables pasted from spreadsheet data](images/after-two-tables.png)
+
+## Try this mod
+
+Paste this into Claude Code on your Mac:
+
+```text
+Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-paste-table/tree/abc77b35762e1803ba5049c1e8cb3db7e4361a65/paste-table and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.23 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is d61b5f0a4ea73868d3a0e43f57cf1e1f7023357aa31bf9c51152476cabd07a4c. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+```
+
+This link is pinned to one exact version (commit `abc77b35762e1803ba5049c1e8cb3db7e4361a65`); this page can change, the pinned files can't.
+
+**Before you paste it:**
+- Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
+- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, Google Chrome and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
+
+**What it does and doesn't do:** Tab-separated data with at least 2 rows and 2 columns (what spreadsheets copy) becomes a grouped grid of rectangles with each cell's text inside. Data that opens Excalidraw's chart dialog today still does; plain text and copied elements paste as before. No CSV or Markdown tables, and it's a group of shapes, not a table object. Verified on v0.18.1 only. It answers [excalidraw#3762](https://github.com/excalidraw/excalidraw/issues/3762) (see also [#4847](https://github.com/excalidraw/excalidraw/issues/4847)); if Excalidraw ships tables, use the built-in feature. It changes your own local copy of Excalidraw, not excalidraw.com.
+
+**[What it changes, its checks and evidence →](paste-table/README.md)** · Problems with this mod: open an issue here (no tokens, private files or personal drawings). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
+
+Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence ([UPSTREAM-LICENSE](paste-table/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
