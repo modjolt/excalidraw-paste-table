@@ -1,0 +1,59 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "paste-table",
+  "title": "Paste spreadsheet data as a table in Excalidraw",
+  "author": "ModJolt",
+  "app": "excalidraw/excalidraw",
+  "upstream": "https://github.com/excalidraw/excalidraw.git",
+  "base": {
+    "ref": "v0.18.1",
+    "sha": "a2ec2889babf7d2295469c6d90ebe77fae57df84"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "paste-as-table",
+      "run": "node \"$MODJOLT_CHECKS/paste.mjs\" table"
+    },
+    {
+      "name": "other-pastes-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/paste.mjs\" unchanged"
+    }
+  ],
+  "files": [
+    "packages/excalidraw/clipboard.ts",
+    "packages/excalidraw/components/App.tsx",
+    "packages/excalidraw/table.ts"
+  ],
+  "guards": [
+    "other-pastes-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "paste-as-table"
+    ],
+    "guards": [
+      "other-pastes-unchanged"
+    ],
+    "on": {
+      "version": "v0.18.1",
+      "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-12"
+    }
+  },
+  "setup": {
+    "install": "corepack yarn install --frozen-lockfile",
+    "test": "node_modules/.bin/vitest run --watch=false packages/excalidraw/charts.test.ts packages/excalidraw/clipboard.test.ts packages/excalidraw/tests/charts.test.tsx packages/excalidraw/tests/clipboard.test.tsx packages/excalidraw/tests/contextmenu.test.tsx packages/excalidraw/data/transform.test.ts packages/excalidraw/tests/history.test.tsx",
+    "hints": [
+      "package.json has a build script (yarn --cwd ./excalidraw-app build). If the app must be built before it runs: modjolt config build \"npm run build\""
+    ],
+    "run": "cd {copy} && corepack yarn start",
+    "build": "cd excalidraw-app && VITE_APP_DISABLE_SENTRY=true VITE_APP_DISABLE_PREVENT_UNLOAD=true ../node_modules/.bin/vite build --outDir \"$MODJOLT_BUILD/app\" --emptyOutDir"
+  },
+  "hash": "f08c9f3f9555349634fdf8f6a9b14da2fec50214a54c50146ca5f0f1841fbd43"
+}

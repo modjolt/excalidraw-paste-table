@@ -1,0 +1,165 @@
+{
+ "plainText": [
+  {
+   "type": "text",
+   "w": 102,
+   "h": 25,
+   "text": "Hello world",
+   "bound": false,
+   "groups": 0
+  }
+ ],
+ "multiLine": [
+  {
+   "type": "text",
+   "w": 84,
+   "h": 25,
+   "text": "first line",
+   "bound": false,
+   "groups": 0
+  },
+  {
+   "type": "text",
+   "w": 105,
+   "h": 25,
+   "text": "second line",
+   "bound": false,
+   "groups": 0
+  },
+  {
+   "type": "text",
+   "w": 86,
+   "h": 25,
+   "text": "third line",
+   "bound": false,
+   "groups": 0
+  }
+ ],
+ "oneRow": [
+  {
+   "type": "text",
+   "w": 283,
+   "h": 25,
+   "text": "alpha        beta        gamma",
+   "bound": false,
+   "groups": 0
+  }
+ ],
+ "chartDialogButtons": 2,
+ "chart": [
+  {
+   "type": "rectangle",
+   "w": 32,
+   "h": 102,
+   "text": null,
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "rectangle",
+   "w": 32,
+   "h": 256,
+   "text": null,
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "rectangle",
+   "w": 32,
+   "h": 174,
+   "text": null,
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "text",
+   "w": 50,
+   "h": 25,
+   "text": "Sales",
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "text",
+   "w": 27,
+   "h": 20,
+   "text": "Jan",
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "text",
+   "w": 27,
+   "h": 20,
+   "text": "Feb",
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "text",
+   "w": 28,
+   "h": 20,
+   "text": "Mar",
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "text",
+   "w": 13,
+   "h": 25,
+   "text": "0",
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "text",
+   "w": 26,
+   "h": 25,
+   "text": "25",
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "line",
+   "w": 144,
+   "h": 0,
+   "text": null,
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "line",
+   "w": 0,
+   "h": 280,
+   "text": null,
+   "bound": false,
+   "groups": 1
+  },
+  {
+   "type": "line",
+   "w": 144,
+   "h": 0,
+   "text": null,
+   "bound": false,
+   "groups": 1
+  }
+ ],
+ "elements": [
+  {
+   "type": "rectangle",
+   "w": 120,
+   "h": 80,
+   "text": null,
+   "bound": false,
+   "groups": 0
+  },
+  {
+   "type": "ellipse",
+   "w": 60,
+   "h": 60,
+   "text": null,
+   "bound": false,
+   "groups": 0
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+diff --git a/packages/excalidraw/clipboard.ts b/packages/excalidraw/clipboard.ts
+index 296a3415abf1d1e6e2151c8b28560117217a8287..52cd3c458aa88843fb86cb37b66cda4241ed9651 100644
+--- a/packages/excalidraw/clipboard.ts
++++ b/packages/excalidraw/clipboard.ts
+@@ -5,6 +5,7 @@ import type {
+ import type { BinaryFiles } from "./types";
+ import type { Spreadsheet } from "./charts";
+ import { tryParseSpreadsheet, VALID_SPREADSHEET } from "./charts";
++import { tryParseTable } from "./table";
+ import {
+   ALLOWED_PASTE_MIME_TYPES,
+   EXPORT_DATA_TYPES,
+@@ -31,6 +32,7 @@ export type PastedMixedContent = { type: "text" | "imageUrl"; value: string }[];
+ 
+ export interface ClipboardData {
+   spreadsheet?: Spreadsheet;
++  table?: string[][];
+   elements?: readonly ExcalidrawElement[];
+   files?: BinaryFiles;
+   text?: string;
+@@ -381,6 +383,16 @@ export const parseClipboard = async (
+     if (spreadsheetResult) {
+       return spreadsheetResult;
+     }
++
++    // cells copied from a spreadsheet that aren't chart data: paste as a table
++    const table =
++      !isPlainPaste &&
++      tryParseTable(
++        event?.clipboardData?.getData(MIME_TYPES.text) || parsedEventData.value,
++      );
++    if (table) {
++      return { table };
++    }
+   } catch (error: any) {
+     console.error(error);
+   }
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index cf2ef3ca633e8153af7c450d4a7a9bc2ed1016d9..9aa043ba6a004ff8350e38687be00274f2baf5ff 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -394,6 +394,7 @@ import BraveMeasureTextError from "./BraveMeasureTextError";
+ import { activeEyeDropperAtom } from "./EyeDropper";
+ import type { ExcalidrawElementSkeleton } from "../data/transform";
+ import { convertToExcalidrawElements } from "../data/transform";
++import { tableToSkeleton } from "../table";
+ import type { ValueOf } from "../utility-types";
+ import { isSidebarDockedAtom } from "./Sidebar/Sidebar";
+ import { StaticCanvas, InteractiveCanvas } from "./canvases";
+@@ -3051,7 +3052,7 @@ class App extends React.Component<AppProps, AppState> {
+       }
+ 
+       // prefer spreadsheet data over image file (MS Office/Libre Office)
+-      if (isSupportedImageFile(file) && !data.spreadsheet) {
++      if (isSupportedImageFile(file) && !data.spreadsheet && !data.table) {
+         if (!this.isToolSupported("image")) {
+           this.setState({ errorMessage: t("errors.imageToolNotSupported") });
+           return;
+@@ -3091,6 +3092,22 @@ class App extends React.Component<AppProps, AppState> {
+             shown: true,
+           },
+         });
++      } else if (data.table && !isPlainPaste) {
++        this.addElementsFromPasteOrLibrary({
++          elements: convertToExcalidrawElements(
++            await tableToSkeleton(data.table, {
++              fontSize: this.state.currentItemFontSize,
++              fontFamily: this.state.currentItemFontFamily,
++              strokeColor: this.state.currentItemStrokeColor,
++              strokeWidth: this.state.currentItemStrokeWidth,
++              strokeStyle: this.state.currentItemStrokeStyle,
++              roughness: this.state.currentItemRoughness,
++              opacity: this.state.currentItemOpacity,
++            }),
++          ),
++          files: null,
++          position: "cursor",
++        });
+       } else if (data.elements) {
+         const elements = (
+           data.programmaticAPI
+diff --git a/packages/excalidraw/table.ts b/packages/excalidraw/table.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..3789be678af756893b84dc05f66b95227e1535a4
+--- /dev/null
++++ b/packages/excalidraw/table.ts
+@@ -0,0 +1,94 @@
++import { measureText } from "./element/textMeasurements";
++import { getLineHeight } from "./fonts";
++import { randomId } from "./random";
++import { getFontString } from "./utils";
++
++import type { ExcalidrawElementSkeleton } from "./data/transform";
++import type { ExcalidrawElement, FontFamilyValues } from "./element/types";
++
++const CELL_PADDING_X = 16;
++const CELL_PADDING_Y = 10;
++
++/**
++ * Cells copied from a spreadsheet: tab-separated, at least 2 rows and
++ * 2 columns, every row the same width. Anything else is not a table.
++ */
++export const tryParseTable = (text: string): string[][] | null => {
++  const rows = text
++    .replace(/(\r?\n)+$/, "")
++    .split(/\r?\n/)
++    .map((row) => row.split("\t"));
++  const numCols = rows[0].length;
++  if (
++    rows.length < 2 ||
++    numCols < 2 ||
++    rows.some((row) => row.length !== numCols) ||
++    // tab-indented lines (e.g. code), not a table
++    rows.every((row) => !row[0].trim())
++  ) {
++    return null;
++  }
++  return rows.map((row) => row.map((cell) => cell.trim()));
++};
++
++/**
++ * A grouped grid of rectangles, one per cell, with the cell's text inside.
++ * Columns are as wide as their widest cell, rows as tall as their tallest.
++ */
++export const tableToSkeleton = async (
++  cells: string[][],
++  style: {
++    fontSize: number;
++    fontFamily: FontFamilyValues;
++  } & Partial<
++    Pick<
++      ExcalidrawElement,
++      "strokeColor" | "strokeWidth" | "strokeStyle" | "roughness" | "opacity"
++    >
++  >,
++): Promise<ExcalidrawElementSkeleton[]> => {
++  const font = getFontString(style);
++  const lineHeight = getLineHeight(style.fontFamily);
++  // measure with the real font, not a fallback that is still loading
++  await document.fonts?.load(font, cells.flat().join("")).catch(() => {});
++  const sizes = cells.map((row) =>
++    row.map((cell) => measureText(cell, font, lineHeight)),
++  );
++  const widths = cells[0].map(
++    (_, col) =>
++      Math.ceil(Math.max(...sizes.map((row) => row[col].width))) +
++      CELL_PADDING_X * 2,
++  );
++  const heights = sizes.map(
++    (row) =>
++      Math.ceil(Math.max(...row.map((size) => size.height))) +
++      CELL_PADDING_Y * 2,
++  );
++  const groupIds = [randomId()];
++  const { fontSize, fontFamily, ...shapeStyle } = style;
++
++  const skeleton: ExcalidrawElementSkeleton[] = [];
++  let y = 0;
++  cells.forEach((row, rowIndex) => {
++    let x = 0;
++    row.forEach((cell, colIndex) => {
++      skeleton.push({
++        type: "rectangle",
++        x,
++        y,
++        width: widths[colIndex],
++        height: heights[rowIndex],
++        ...shapeStyle,
++        backgroundColor: "transparent",
++        roundness: null,
++        groupIds,
++        ...(cell
++          ? { label: { text: cell, fontSize, fontFamily, groupIds } }
++          : {}),
++      });
++      x += widths[colIndex];
++    });
++    y += heights[rowIndex];
++  });
++  return skeleton;
++};
