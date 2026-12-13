@@ -32,7 +32,7 @@ This link is pinned to one exact version (commit `abc77b35762e1803ba5049c1e8cb3d
 
 **What it does and doesn't do:** Tab-separated data with at least 2 rows and 2 columns (what spreadsheets copy) becomes a grouped grid of rectangles with each cell's text inside. Data that opens Excalidraw's chart dialog today still does; plain text and copied elements paste as before. No CSV or Markdown tables, and it's a group of shapes, not a table object. Verified on v0.18.1 only. It answers [excalidraw#3762](https://github.com/excalidraw/excalidraw/issues/3762) (see also [#4847](https://github.com/excalidraw/excalidraw/issues/4847)); if Excalidraw ships tables, use the built-in feature. It changes your own local copy of Excalidraw, not excalidraw.com.
 
-**[What it changes, its checks and evidence →](paste-table/README.md)** · Problems with this mod: open an issue here (no tokens, private files or personal drawings). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
+**[What it changes, its checks and evidence →](paste-table/README.md)** · **Did it work for you? [Tell us](https://github.com/modjolt/modjolt/issues/new?template=it-worked.yml&title=Worked%3A%20modjolt/excalidraw-paste-table%20on%20%3Csystem%3E)** (two minutes, optional) · Problems with this mod: open an issue here (no tokens, private files or personal drawings). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
 Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence ([UPSTREAM-LICENSE](paste-table/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
 
