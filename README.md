@@ -13,6 +13,8 @@
 
 Copy cells from Google Sheets or Excel and paste them into [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1** as a hand-drawn table.
 
+**Asked for in** [excalidraw #3762](https://github.com/excalidraw/excalidraw/issues/3762) ([our answer](https://github.com/excalidraw/excalidraw/issues/3762#issuecomment-7650276464)), [excalidraw #4847](https://github.com/excalidraw/excalidraw/issues/4847) ([our answer](https://github.com/excalidraw/excalidraw/issues/4847#issuecomment-7802689017)).
+
 ## Install
 
 **1.** Once, in Claude Code:
