@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by the Excalidraw project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
-
 ![Two tables pasted from spreadsheet data](images/after-two-tables.png)
 
 **Try it now, nothing to install:** download [`excalidraw-5-mods.html`](https://github.com/modjolt/modjolt/releases/download/most-wanted-demo-1/excalidraw-5-mods.html) (8 MB) and open it in your browser. It is Excalidraw 0.18.1 with this mod and four others, and it works offline.
@@ -16,6 +14,8 @@ Copy cells from Google Sheets or Excel and paste them into [Excalidraw](https://
 **Asked for in** [excalidraw #3762](https://github.com/excalidraw/excalidraw/issues/3762) ([our answer](https://github.com/excalidraw/excalidraw/issues/3762#issuecomment-7650276464)), [excalidraw #4847](https://github.com/excalidraw/excalidraw/issues/4847) ([our answer](https://github.com/excalidraw/excalidraw/issues/4847#issuecomment-7802689017)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
 
 **1.** Once, in Claude Code:
 
