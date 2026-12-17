@@ -9,6 +9,8 @@
 
 ![Two tables pasted from spreadsheet data](images/after-two-tables.png)
 
+**Try it now, nothing to install:** download [`excalidraw-5-mods.html`](https://github.com/modjolt/modjolt/releases/download/most-wanted-demo-1/excalidraw-5-mods.html) (8 MB) and open it in your browser. It is Excalidraw 0.18.1 with this mod and four others, and it works offline.
+
 Copy cells from Google Sheets or Excel and paste them into [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1** as a hand-drawn table.
 
 ## Install
